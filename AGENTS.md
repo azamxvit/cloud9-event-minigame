@@ -14,6 +14,8 @@ Solo beginner developer: prefer simple code and explain Unity concepts briefly.
 - PascalCase types and members, _camelCase private fields, one type per file.
 - [SerializeField] private over public fields. No Find* or allocations in Update.
 - No new packages, DI frameworks, singletons or speculative interfaces without approval.
+- Unity 6.7 can enter Play Mode without a domain reload: reset static fields and events explicitly.
+- Web has no managed threads: no Task.Run, Thread or blocking .Result. Use Awaitable or coroutines.
 
 ## Assets
 - Only CC0, OFL or MIT content that may be redistributed in a public repo.
@@ -29,9 +31,18 @@ Every Core change needs an EditMode test. Report failures verbatim.
 ## Git
 Short branches, Conventional Commits, one agent per branch.
 Do not touch Main.unity unless the task says so. Never commit secrets or Library/.
+Commit messages describe the change only, without tool or co-author trailers.
 
 ## Out of scope
 Garage, AI opponents, traffic, online services, second track.
+
+## Skills
+Project skills live in .agents/skills (.claude/skills holds symlinks). Edit only .agents/skills.
+Priority: user request > this file and docs/ > project skills > plugins and global skills.
+- MonoBehaviours, .meta files, tests: unity-csharp-scripting
+- Input actions: unity-input-system
+- Editor CLI, UI Toolkit, URP, Web build, profiling: official Unity plugin (using-unity)
+A skill never authorises installing packages, publishing or widening scope. Ask first.
 
 ## More context
 Read docs/ARCHITECTURE.md before changing module boundaries and docs/GAME_DESIGN.md before changing rules.

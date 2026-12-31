@@ -43,7 +43,7 @@ stateDiagram-v2
   Running --> Attract: tab hidden
   Results --> EnterInitials: top 10
   Results --> Attract: Start / 15 s idle
-  EnterInitials --> Attract: confirm / 15 s idle
+  EnterInitials --> Attract: confirm / 15 s idle, saved as AAA
 ```
 
 ```mermaid
@@ -75,7 +75,7 @@ sequenceDiagram
 | Vehicle controller `TrackMotor` | `Tick(dt, drift)` → `Distance`, `Speed`, `Slip` | Config | EditMode | 1 |
 | Vehicle physics | **Отдельного модуля нет.** Slip и скорость считает `TrackMotor` | — | — | — |
 | Camera | Cinemachine follow, FOV по скорости | CarView | Вручную | 1 |
-| Drift `DriftJudge` | `Press`, `Release` → `Judged` | Scheduler | EditMode: границы 200/300/450, фальстарт | 1 |
+| Drift `DriftJudge` | `Press`, `Release` → `Judged` | Scheduler | EditMode: границы 100/200/300/450, фальстарт | 1 |
 | Scoring `ScoreKeeper` | `Apply(judgement)`, `Score`, `Combo` | Config | EditMode | 1 |
 | Timer `RunSession` | `Tick(dt)`, `TimeLeft`, `Finished` | Motor, Judge, Score | EditMode: полный заезд | 1 |
 | Checkpoints `SignalScheduler` | Точки сигналов на трассе и случайная задержка по seed | Track data | EditMode: seed повторяем | 1 |
