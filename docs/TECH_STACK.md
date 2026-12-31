@@ -47,7 +47,7 @@ unity install-modules --editor-version 6000.7.1f1 -m webgl
 
 unity recompile --project-path .                                # Editor открыт
 unity test . --mode EditMode -o TestResults/editmode.xml        # Editor закрыт
-unity build . --target WebGL -o Builds/Web                      # Editor закрыт
+unity build . --profile "Assets/Settings/Build Profiles/WebGL.asset" -o Builds/Web   # Editor закрыт
 unity build . --target StandaloneOSX -o Builds/NeonRush.app     # Editor закрыт
 ```
 
